@@ -1,0 +1,82 @@
+import React from "react";
+import { motion } from "framer-motion";
+
+export default function Home() {
+  return (
+    <div className="bg-white text-gray-800 font-sans">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-slate-900 to-slate-800 text-white text-center py-32">
+        <motion.h1 initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-5xl md:text-7xl font-bold mb-6">AI/ML Engineer in Training</motion.h1>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 1 }} className="text-xl md:text-2xl max-w-3xl mx-auto mb-8">
+          Building intelligent, secure, and scalable AI systems to bridge technology with human impact.
+        </motion.p>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 1 }} className="flex justify-center gap-6">
+          <a href="#projects" className="bg-teal-600 px-8 py-3 rounded-full text-lg font-semibold hover:bg-teal-500 transition shadow-lg">View My Projects</a>
+          <a href="#contact" className="border-2 border-teal-600 px-8 py-3 rounded-full text-lg font-semibold hover:bg-teal-600 hover:text-white transition">Connect with Me</a>
+        </motion.div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="max-w-5xl mx-auto py-20 px-6 text-center">
+        <h2 className="text-4xl font-bold mb-8 text-slate-900">About Me</h2>
+        <p className="text-xl leading-relaxed max-w-3xl mx-auto">
+          I’m Lokesh Boyapati, an AI/ML Engineer in training with deep expertise in computer vision, neural networks, and real-time AI applications. As a Master’s candidate in Computer Science at Rivier University, I combine academic knowledge with practical project execution to deliver innovative, impactful AI solutions.
+        </p>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="bg-gray-50 py-20 px-6">
+        <h2 className="text-4xl font-bold mb-10 text-center text-slate-900">Skills</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          {["Python", "C", "SQL", "PyTorch", "TensorFlow", "Scikit-learn", "OpenCV", "Docker", "Streamlit", "Google Colab", "AWS", "Linux"].map(skill => (
+            <div key={skill} className="bg-white shadow-lg p-6 rounded-xl text-center text-lg font-medium hover:shadow-xl transition">{skill}</div>
+          ))}
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="max-w-6xl mx-auto py-20 px-6">
+        <h2 className="text-4xl font-bold mb-12 text-center text-slate-900">Projects</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { title: "Emotion Recognition using VGG16", description: "Achieved 85% accuracy on FER2013 using optimized preprocessing & PyTorch." },
+            { title: "Multimodal Emotion Recognition", description: "Developed a CNN-LSTM hybrid model combining EEG signals & facial data for improved recognition." },
+            { title: "Real-time Emotion Detection Web App", description: "Built a live emotion detection app with OpenCV + Streamlit, integrating user mood feedback." }
+          ].map((project, index) => (
+            <motion.div whileHover={{ scale: 1.05 }} key={index} className="border border-gray-200 rounded-xl p-8 shadow-md hover:shadow-xl transition">
+              <h3 className="text-2xl font-semibold mb-4">{project.title}</h3>
+              <p className="text-gray-700 mb-6">{project.description}</p>
+              <a href="https://LokeshBoyapati02.github.io" target="_blank" rel="noopener noreferrer" className="text-teal-600 font-semibold hover:underline">View on GitHub</a>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className="bg-gray-50 py-20 px-6">
+        <h2 className="text-4xl font-bold mb-8 text-center text-slate-900">Education & Certifications</h2>
+        <ul className="max-w-3xl mx-auto space-y-4 text-lg">
+          <li><strong>Master of Science (Computer Science)</strong> – Rivier University, Nashua, NH (Expected May 2025)</li>
+          <li><strong>Bachelor of Technology (Computer Science)</strong> – Acharya Nagarjuna University, India (2023)</li>
+          <li><strong>Certification:</strong> Supervised Machine Learning – DeepLearning.AI</li>
+        </ul>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="max-w-5xl mx-auto py-20 px-6 text-center">
+        <h2 className="text-4xl font-bold mb-6 text-slate-900">Let’s Collaborate</h2>
+        <p className="text-xl mb-8">I’m actively seeking opportunities in AI/ML engineering. Let’s create impactful solutions together.</p>
+        <div className="space-y-3 text-lg">
+          <p><strong>Email:</strong> <a href="mailto:lokeshboyapati02@gmail.com" className="text-teal-600 hover:underline">lokeshboyapati02@gmail.com</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/lokesh-boyapati" target="_blank" className="text-teal-600 hover:underline">linkedin.com/in/lokesh-boyapati</a></p>
+          <p><strong>GitHub:</strong> <a href="https://LokeshBoyapati02.github.io" target="_blank" className="text-teal-600 hover:underline">LokeshBoyapati02.github.io</a></p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white py-6 text-center">
+        <p>&copy; {new Date().getFullYear()} Lokesh Boyapati. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
